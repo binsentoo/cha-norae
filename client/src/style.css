@@ -196,6 +196,20 @@ html, body {
   border-radius: 10px;
 }
 
+#like-btn {
+  flex: 6;
+  font-family: inherit;
+  background-color: var(--color-text-dim);
+  border: none;
+  color: var(--color-text);
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 20px;  
+  cursor: pointer;
+  border-radius: 10px;
+}
+
 #change-size {
   flex: 1;
   font-family: inherit;
@@ -206,4 +220,63 @@ html, body {
   font-size: 20px;
   cursor: pointer;
   border-radius: 10px;
+}
+
+#webcam { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; transform: scaleX(-1); }
+
+#gesture-toggle {
+  flex: 6;
+  font-family: inherit;
+  background-color: var(--color-accent-sage);
+  border: none;
+  color: var(--color-text);
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 20px;  
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+#gesture-status { color: var(--color-text-dim); font-size: 13px; min-height: 1.2em; }
+
+@media (max-width: 600px) {
+  #skip-btn {
+    order: 1;
+    flex: 1 1 calc(50% - 5px);
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+
+  #like-btn {
+    order: 2;
+    flex: 1 1 calc(50% - 5px);
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+
+  #webcam {
+    display: none;
+    order: 3;
+    width: 64px;
+    height: 48px;
+  }
+
+  #webcam.active {
+    display: block;
+  }
+  
+  #gesture-toggle {
+    order: 4;
+    flex: 1 1 auto;
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+
+  #change-size {
+    order: 5;
+    flex: 0 0 48px;
+    padding: 14px 0;
+    font-size: 16px;
+  }
 }
