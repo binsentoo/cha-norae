@@ -42,3 +42,46 @@ export async function skipSong(accessToken) {
         throw err;
     }
 }
+
+export async function saveCurrentSong(accessToken, trackUri) {
+    if (!trackUri) return false;
+    
+    const url = new URL('https://api.spotify.com/v1/me/library');
+    url.searchParams.set('uris', trackUri)
+
+    const response = await fetch(url, {
+        method: 'PUT',
+        headers: {
+            Authorization: 'Bearer ' + accessToken,
+        },
+    });
+
+    if (!response.ok) {
+        const err = new Error('Failed to save song');
+        err.status = response.status
+        throw err;
+    }
+}
+
+export async function checkIfSaved(accessToken, trackUri) {
+    if (!trackUri) return false;
+
+    const url = new URL('https://api.spotify.com/v1/me/library/contains');
+    url.searchParams.set('uris', trackUri);
+
+    const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+            Authorization: 'Bearer ' + accessToken,
+        },
+    });
+
+    if (!response.ok) {
+        const err = new Error('Failed to check song library');
+        err.status = response.status
+        throw err;
+    }
+
+    const [isSaved] = await response.json();
+    return Boolean(isSaved);
+}
