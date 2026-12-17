@@ -24,7 +24,7 @@ async function poll() {
 
         // Pull only the necessary info needed
         currentTrack = {
-            id: track.id,
+            uri: track.uri,
             name: track.name,
             artist: track.artists.map(a => a.name).join(', '),
             albumArt: track.album?.images?.[0]?.url, // currently the largest pic
