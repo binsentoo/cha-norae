@@ -58,6 +58,17 @@ export async function saveCurrentSong(accessToken, trackUri) {
 
     if (!response.ok) {
         const err = new Error('Failed to save song');
+    }
+}
+
+export async function playSong(accessToken) { // can support offset/position_ms TODO
+    const response = await fetch('https://api.spotify.com/v1/me/player/play', {
+        method: 'PUT',
+        headers: { Authorization: 'Bearer ' + accessToken }
+    });
+
+    if (!response.ok) {
+        const err = new Error('Failed to play song');
         err.status = response.status
         throw err;
     }
@@ -84,4 +95,30 @@ export async function checkIfSaved(accessToken, trackUri) {
 
     const [isSaved] = await response.json();
     return Boolean(isSaved);
+}
+
+export async function pauseSong(accessToken) {
+    const response = await fetch('https://api.spotify.com/v1/me/player/pause', {
+        method: 'PUT',
+        headers: { Authorization: 'Bearer ' + accessToken }
+    });
+
+    if (!response.ok) {
+        const err = new Error('Failed to pause song');
+        err.status = response.status
+        throw err;
+    }
+}
+
+export async function seekToPosition(accessToken, position_ms) {
+    const response = await fetch(`https://api.spotify.com/v1/me/player/seek?position_ms=${position_ms}`, {
+        method: 'PUT',
+        headers: { Authorization: 'Bearer ' + accessToken }
+    });
+
+    if (!response.ok) {
+        const err = new Error('Failed to seek song');
+        err.status = response.status
+        throw err;
+    }
 }

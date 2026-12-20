@@ -1,4 +1,8 @@
 {
   "buildCommand": "cd client && npm install && npm run build",
-  "outputDirectory": "client/dist"
+  "outputDirectory": "client/dist",
+  "devCommand": "cd client && npm run dev -- --port $PORT",
+  "rewrites": [
+      { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
